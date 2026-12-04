@@ -13,17 +13,50 @@ Why Shelf works this way, and what was tested in Helium before it was built.
 
 ## Decisions
 
-| Decision | Why |
-|---|---|
-| **Updates go through the registry.** Every listed extension's `update_url` points at it | Users only get versions the registry approved. A release is a PR, so nothing has to be detected or polled |
-| **The registry stores the approved `.crx` files** (GitHub Releases) | Helium ignores the `hash_sha256` pin (tested below). An author-hosted file could be swapped after approval |
-| **Authors keep their own signing keys.** The registry never signs | An extension's ID comes from its key, so the ID proves who signed a release |
-| **A person reviews new listings and any release that adds permissions** | Releases that add nothing go through auto-merge ([`AGENTS.md`](../AGENTS.md) › Auto-merge) |
-| **No servers:** one GitHub repo, GitHub Actions, static hosting | Nothing to run or patch |
-| **Site: a static-assets Worker at `shelf.niduslabs.dev`** (not GitHub Pages) | Wrangler's `custom_domain` makes the DNS record and certificate with the shared token (which can't edit DNS directly). No other account can claim the name (a Pages domain can be taken over if Pages is ever switched off). Same pattern as the other Nidus Labs sites |
-| **Domain `shelf.niduslabs.dev` from day one** | `update_url` is permanent |
-| **Authors need a public source repo** | It anchors the ownership check. It doesn't prove the `.crx` was built from it, and the site must not claim that |
-| **Auto-merge is narrow** (on since 2026-11-16) | "No new permissions" doesn't stop a malicious update using permissions it already has. So it covers only a listed extension's release, by a listed publisher, changing nothing else in the manifest |
+**Updates go through the registry**
+
+- Every listed extension's `update_url` points at it.
+- Users only get versions the registry approved.
+- A release is a PR, so nothing has to be detected or polled.
+
+**The registry stores the approved `.crx` files** (GitHub Releases)
+
+- Helium ignores the `hash_sha256` pin (tested below).
+- An author-hosted file could be swapped after approval.
+
+**Authors keep their own signing keys**
+
+- The registry never signs.
+- An extension's ID comes from its key, so the ID proves who signed a release.
+
+**A person reviews new listings and any release that adds permissions**
+
+- Releases that add nothing go through auto-merge ([`AGENTS.md`](../AGENTS.md) › Auto-merge).
+
+**No servers**
+
+- One GitHub repo, GitHub Actions, static hosting.
+- Nothing to run or patch.
+
+**Site: a static-assets Worker at `shelf.niduslabs.dev`** (not GitHub Pages)
+
+- Wrangler's `custom_domain` makes the DNS record and certificate with the shared token (which can't edit DNS directly).
+- No other account can claim the name (a Pages domain can be taken over if Pages is ever switched off).
+- Same pattern as the other Nidus Labs sites.
+
+**Domain `shelf.niduslabs.dev` from day one**
+
+- `update_url` is permanent.
+
+**Authors need a public source repo**
+
+- It anchors the ownership check.
+- It doesn't prove the `.crx` was built from it, and the site must not claim that.
+
+**Auto-merge is narrow** (on since 2026-11-16)
+
+- "No new permissions" doesn't stop a malicious update using permissions it already has.
+- So it covers only a listed extension's release, by a listed publisher, changing nothing else in the manifest.
 
 Hosting details:
 - The Cloudflare token is a secret of the `production` environment. Only `main` can deploy to it.
@@ -31,11 +64,20 @@ Hosting details:
 
 ## Prior art
 
-| Project | Take |
-|---|---|
-| NeverDecaf/chromium-web-store | A client that checks for updates. We recommend users install it |
-| imputnet/omaha | The Helium team's early Rust update-server crates. Watch it; too new to depend on |
-| npm `crx3`, `go-crx3` | Signing tools (`crx3` has one maintainer). The old npm `crx` is dead |
+**NeverDecaf/chromium-web-store**
+
+- A client that checks for updates.
+- We recommend users install it.
+
+**imputnet/omaha**
+
+- The Helium team's early Rust update-server crates.
+- Watch it; too new to depend on.
+
+**npm `crx3`, `go-crx3`**
+
+- Signing tools (`crx3` has one maintainer).
+- The old npm `crx` is dead.
 
 Nothing existing covers a multi-author registry where authors keep their own keys.
 
@@ -48,10 +90,12 @@ Nothing existing covers a multi-author registry where authors keep their own key
 
 | Behaviour | Result |
 |---|---|
-| Install a `.crx` from a link, with `#extension-mime-request-handling` set to "Always prompt for install" | Works (one click on the prompt) |
+| Install a `.crx` from a link, with the flag set (below) | Works (one click on the prompt) |
 | Auto-update from a third-party `update_url` | Works. Fetched directly, not through Helium's servers |
 | Update signed with a different key | Refused |
 | `hash_sha256` in `updates.xml` doesn't match the file | **Ignored. Helium installed it anyway** (tested twice) |
+
+- The flag: `#extension-mime-request-handling` set to "Always prompt for install".
 
 - Helium reports `os=win` to the update server, even on a Mac.
 
@@ -108,14 +152,38 @@ Update file:
 
 ## Checks on every PR
 
-| # | Check | What passes |
-|---|---|---|
-| 1 | Schema and scope | Fields present; folder name is a valid ID; `crx` is a release asset of the listing's own repo (`https://github.com/<owner>/<repo>/releases/download/...`). The PR touches one extension folder and only `listing.json` and `release.json` (anything else needs a maintainer). A blocked ID fails |
-| 2 | Ownership | The source repo's default branch has a `shelf.json` listing this ID and the logins allowed to publish it, and the PR author is one of them |
-| 3 | Signature | The downloaded `.crx` has a valid CRX3 signature, and the ID from the signing key equals the folder ID |
-| 4 | Manifest | `manifest_version` is 3; `version` equals `release.json` and is higher than the current one; `update_url` equals the registry's URL for this ID |
-| 5 | Permissions | `permissions`, `host_permissions`, `optional_permissions` and content-script matches compared with the current approved version. Result posted as a PR comment |
-| 6 | Merge rule | Auto-merge or a human (below) |
+**1. Schema and scope**
+
+- Fields present.
+- Folder name is a valid ID.
+- `crx` is a release asset of the listing's own repo (`https://github.com/<owner>/<repo>/releases/download/...`).
+- The PR touches one extension folder and only `listing.json` and `release.json` (anything else needs a maintainer).
+- A blocked ID fails.
+
+**2. Ownership**
+
+- The source repo's default branch has a `shelf.json` listing this ID and the logins allowed to publish it.
+- The PR author is one of them.
+
+**3. Signature**
+
+- The downloaded `.crx` has a valid CRX3 signature.
+- The ID from the signing key equals the folder ID.
+
+**4. Manifest**
+
+- `manifest_version` is 3.
+- `version` equals `release.json` and is higher than the current one.
+- `update_url` equals the registry's URL for this ID.
+
+**5. Permissions**
+
+- `permissions`, `host_permissions`, `optional_permissions` and content-script matches compared with the current approved version.
+- Result posted as a PR comment.
+
+**6. Merge rule**
+
+- Auto-merge or a human (below).
 
 Why ownership is a claim file:
 - GitHub only shows a repo's collaborator permissions to people with push access (tested: 403). So an "admin or maintain access" check can't work.
@@ -183,8 +251,9 @@ Our own: `scripts/crx3.ts`, `node:crypto` only.
 |---|---|
 | npm `crx3` | One maintainer, built mainly for creating .crx files |
 | `go-crx3` | Adds Go to CI |
-| imputnet/omaha's `crx3` crate (Rust, 1.0 since 2026-11-08, by the Helium team) | Adds a Rust build to CI |
+| imputnet/omaha's `crx3` crate (Rust, by the Helium team) | Adds a Rust build to CI |
 
+- omaha's `crx3` crate is 1.0 since 2026-11-08.
 - Worth a cross-check later: run omaha's `omaha-publish verify` against our fixtures.
 
 ## Out of scope for version 1
