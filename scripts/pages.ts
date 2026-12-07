@@ -87,7 +87,7 @@ function head(title: string): string {
 <body>`;
 }
 
-const LOGO = `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#17161C"/><rect x="7" y="8" width="3.5" height="10" rx="1" fill="#F6F6F8"/><rect x="12.25" y="6" width="3.5" height="12" rx="1" fill="#F6F6F8"/><rect x="18" y="9.5" width="3.5" height="8.5" rx="1" fill="#8DBB82" transform="rotate(-14 18 18)"/><rect x="6" y="19.5" width="16" height="2" rx="1" fill="#F6F6F8"/></svg>`;
+const LOGO = `<svg aria-hidden="true" width="28" height="28" viewBox="1 1 30 30"><rect x="1" y="1" width="30" height="30" rx="6.72" fill="#17161C"/><path fill="#F6F6F8" d="M10.33 20.57L11.47 19.43A1.2 1.2 0 0 0 11.47 17.74L6.37 12.65A1.2 1.2 0 0 0 4.68 12.65L3.55 13.78A1.2 1.2 0 0 0 3.55 15.47L8.64 20.57A1.2 1.2 0 0 0 10.33 20.57Z"/><path fill="#D2A269" d="M18.71 19.6L20.09 20.4A1.2 1.2 0 0 0 21.73 19.96L28.33 8.53A1.2 1.2 0 0 0 27.89 6.89L26.51 6.09A1.2 1.2 0 0 0 24.87 6.53L18.27 17.96A1.2 1.2 0 0 0 18.71 19.6Z"/><rect fill="#F6F6F8" x="7" y="22" width="18" height="2" rx="1"/></svg>`;
 
 const BAR = `<header class="bar">
   <div class="wrap">
