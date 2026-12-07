@@ -87,7 +87,7 @@ function head(title: string): string {
 <body>`;
 }
 
-const LOGO = `<svg aria-hidden="true" width="28" height="28" viewBox="1 1 30 30"><rect x="1" y="1" width="30" height="30" rx="6.72" fill="#17161C"/><path fill="#F6F6F8" d="M10.33 20.57L11.47 19.43A1.2 1.2 0 0 0 11.47 17.74L6.37 12.65A1.2 1.2 0 0 0 4.68 12.65L3.55 13.78A1.2 1.2 0 0 0 3.55 15.47L8.64 20.57A1.2 1.2 0 0 0 10.33 20.57Z"/><path fill="#D2A269" d="M18.71 19.6L20.09 20.4A1.2 1.2 0 0 0 21.73 19.96L28.33 8.53A1.2 1.2 0 0 0 27.89 6.89L26.51 6.09A1.2 1.2 0 0 0 24.87 6.53L18.27 17.96A1.2 1.2 0 0 0 18.71 19.6Z"/><rect fill="#F6F6F8" x="7" y="22" width="18" height="2" rx="1"/></svg>`;
+const LOGO = `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 100 100"><rect width="100" height="100" rx="22.4" fill="#17161C"/><g transform="translate(53.6 63.29) scale(0.30455)"><rect x="-116.89" y="23.57" width="210.15" height="22" rx="8" fill="#F6F6F8"/><path fill="#F6F6F8" d="M-49.49 5.23L-31.11 -13.16A8 8 0 0 0 -31.11 -24.47L-84.85 -78.21A8 8 0 0 0 -96.16 -78.21L-114.55 -59.83A8 8 0 0 0 -114.55 -48.51L-60.81 5.23A8 8 0 0 0 -49.49 5.23Z"/><path fill="#D2A269" d="M-11.26 -6.5L11.26 6.5A8 8 0 0 0 22.19 3.57L92.19 -117.67A8 8 0 0 0 89.26 -128.6L66.74 -141.6A8 8 0 0 0 55.81 -138.67L-14.19 -17.43A8 8 0 0 0 -11.26 -6.5Z"/></g></svg>`;
 
 const BAR = `<header class="bar">
   <div class="wrap">
