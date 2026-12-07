@@ -59,6 +59,7 @@ Why Shelf works this way, and what was tested in Helium before it was built.
 - So it covers only a listed extension's release, by a listed publisher, changing nothing else in the manifest.
 
 Hosting details:
+
 - The Cloudflare token is a secret of the `production` environment. Only `main` can deploy to it.
 - Worker logs are off.
 
@@ -88,12 +89,12 @@ Nothing existing covers a multi-author registry where authors keep their own key
 - Setup: throwaway profile, localhost update server, extension packed with `Helium --pack-extension --pack-extension-key`.
 - Update checks triggered with `chrome.developerPrivate.autoUpdate()` over CDP on chrome://extensions.
 
-| Behaviour | Result |
-|---|---|
-| Install a `.crx` from a link, with the flag set (below) | Works (one click on the prompt) |
-| Auto-update from a third-party `update_url` | Works. Fetched directly, not through Helium's servers |
-| Update signed with a different key | Refused |
-| `hash_sha256` in `updates.xml` doesn't match the file | **Ignored. Helium installed it anyway** (tested twice) |
+| Behaviour                                               | Result                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------ |
+| Install a `.crx` from a link, with the flag set (below) | Works (one click on the prompt)                        |
+| Auto-update from a third-party `update_url`             | Works. Fetched directly, not through Helium's servers  |
+| Update signed with a different key                      | Refused                                                |
+| `hash_sha256` in `updates.xml` doesn't match the file   | **Ignored. Helium installed it anyway** (tested twice) |
 
 - The flag: `#extension-mime-request-handling` set to "Always prompt for install".
 
@@ -128,7 +129,12 @@ Evidence: `.claude/research/shelf-update-redirect-test/`.
 `listing.json`: written once, by the author's first PR.
 
 ```json
-{ "name": "Example", "summary": "One line, under 100 characters.", "author": "github-login", "repo": "https://github.com/github-login/example" }
+{
+  "name": "Example",
+  "summary": "One line, under 100 characters.",
+  "author": "github-login",
+  "repo": "https://github.com/github-login/example"
+}
 ```
 
 `shelf.json`: the claim file for check 2, at the root of the author's source repo on the default branch.
@@ -140,13 +146,18 @@ Evidence: `.claude/research/shelf-update-redirect-test/`.
 `release.json`: one PR per release. The author's publish Action writes it and links to the PR.
 
 ```json
-{ "version": "2.0", "crx": "https://github.com/github-login/example/releases/download/v2.0/example.crx", "sha256": "<64 lowercase hex>" }
+{
+  "version": "2.0",
+  "crx": "https://github.com/github-login/example/releases/download/v2.0/example.crx",
+  "sha256": "<64 lowercase hex>"
+}
 ```
 
 - `sha256` records the exact bytes under review, in git.
 - The PR check refuses a download that doesn't match it. Publish checks it again before storing. So "the same bytes CI verified" needs no hand-off between workflows.
 
 Update file:
+
 - One per extension, at `https://<registry host>/updates/<id>.xml`.
 - That exact URL must be the extension's `update_url`.
 
@@ -186,17 +197,20 @@ Update file:
 - Auto-merge or a human (below).
 
 Why ownership is a claim file:
+
 - GitHub only shows a repo's collaborator permissions to people with push access (tested: 403). So an "admin or maintain access" check can't work.
 - Only someone with push access can write the claim file.
 - It covers organisation repos and several maintainers, and can list an author's publish bot.
 
 Merge rule:
+
 - Auto-merge is **on** (repo variable `SHELF_AUTO_MERGE=true`). Everything it doesn't cover is reviewed and merged by hand.
 - The comment flags new listings and added permissions for a closer look, and says whether the PR is eligible.
 - auto-merge.yml merges a release of a listed extension, by a publisher, that changes only its release.json, passes every check, adds no permissions or content-script matches and changes no other manifest key. Then it dispatches Publish.
 - It runs as a separate `workflow_run` workflow, so the merge token never runs next to anything a PR influences. Details: [`AGENTS.md`](../AGENTS.md) › Auto-merge.
 
 Why `pull_request_target` is safe here:
+
 - The workflow checks out `main`, never the PR, and reads the PR's JSON through the API at the PR's commit.
 - It only downloads and parses files, and installs nothing (no runtime dependencies; Node runs the TypeScript directly).
 - Its token can read the repo and comment on PRs. No secrets.
@@ -222,11 +236,13 @@ Why `pull_request_target` is safe here:
 ```
 
 Blocking:
+
 - stops updates (the update file answers `status='noupdate'`; not yet tried in Helium);
 - removes the extension from the index;
 - adds it to the public list `blocked.json`.
 
 Every ID ever listed keeps an update file:
+
 - `delisted.json` records `removed` IDs (answer "no update", like blocked ones) and `left` IDs (their final release stays served).
 - Publish refuses to deploy if an ID with stored releases has no listing, blocklist entry or `removed` entry. So a path can't start returning 404.
 
@@ -247,11 +263,11 @@ Our own: `scripts/crx3.ts`, `node:crypto` only.
 - Follows Chromium's `crx_verifier.cc`: every signature must be valid, one must come from the key behind the declared ID, and headers containing zip end-of-directory markers are refused.
 - Tested against Helium-packed files (Helium's reported ID), Chromium's own test files and crafted broken ones.
 
-| Considered | Why not |
-|---|---|
-| npm `crx3` | One maintainer, built mainly for creating .crx files |
-| `go-crx3` | Adds Go to CI |
-| imputnet/omaha's `crx3` crate (Rust, by the Helium team) | Adds a Rust build to CI |
+| Considered                                               | Why not                                              |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| npm `crx3`                                               | One maintainer, built mainly for creating .crx files |
+| `go-crx3`                                                | Adds Go to CI                                        |
+| imputnet/omaha's `crx3` crate (Rust, by the Helium team) | Adds a Rust build to CI                              |
 
 - omaha's `crx3` crate is 1.0 since 2026-11-08.
 - Worth a cross-check later: run omaha's `omaha-publish verify` against our fixtures.

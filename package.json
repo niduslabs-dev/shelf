@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "build:local": "node scripts/build-local.ts",
     "test": "node --test 'scripts/**/*.test.ts'",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --type-aware",
