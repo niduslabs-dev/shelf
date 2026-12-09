@@ -122,6 +122,7 @@ const STATIC_BINARY = [
   'apple-touch-icon.png',
   'icon-192.png',
   'icon-512.png',
+  'og.png',
 ];
 /** Shelf's icons come from the brand repo (`assets/apps/shelf`, built by its `scripts/build.mjs`); copy them, never edit them here. */
 const STATIC_TEXT = ['fonts/OFL.txt', 'favicon.svg'];

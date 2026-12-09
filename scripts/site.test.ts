@@ -157,7 +157,13 @@ describe('buildSite', () => {
   });
 
   it('ships the favicon and touch icon, and every page links them', () => {
-    for (const icon of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
+    for (const icon of [
+      'favicon.ico',
+      'apple-touch-icon.png',
+      'icon-192.png',
+      'icon-512.png',
+      'og.png',
+    ]) {
       assert.ok(files.get(icon) instanceof Uint8Array, icon);
     }
     assert.match(text(files, 'favicon.svg'), /^<svg /);
@@ -193,7 +199,10 @@ describe('buildSite', () => {
   it('writes an extension page with an Install link to the stored copy', () => {
     const page = text(files, `e/${ID}/index.html`);
     assert.match(page, /<title>Example on Shelf<\/title>/);
-    assert.match(page, /<meta property="og:image" content="https:\/\/shelf\.niduslabs\.dev\/og\.png">/);
+    assert.match(
+      page,
+      /<meta property="og:image" content="https:\/\/shelf\.niduslabs\.dev\/og\.png">/,
+    );
     assert.match(page, /<meta name="twitter:card" content="summary_large_image">/);
     assert.match(
       page,
