@@ -40,7 +40,7 @@ Why Shelf works this way, and what was tested in Helium before it was built.
 
 **Site: a static-assets Worker at `shelf.niduslabs.dev`** (not GitHub Pages)
 
-- Wrangler's `custom_domain` makes the DNS record and certificate with the shared token (which can't edit DNS directly).
+- cf's `domains` entry makes the DNS record and certificate with the shared token (which can't edit DNS directly).
 - No other account can claim the name (a Pages domain can be taken over if Pages is ever switched off).
 - Same pattern as the other Nidus Labs sites.
 

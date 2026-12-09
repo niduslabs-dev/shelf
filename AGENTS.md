@@ -38,8 +38,8 @@ scripts/
   fixtures/          .crx files: helium-* packed by Helium 0.21.1.1, chromium-* from Chromium's components/test/data/crx_file
 site/                the store's browser files, copied as they are: shelf.css (tokens and every style) and shelf.js (home list, search, setup dialog, install status)
 actions/publish/     the authors' publish Action (composite): pack and sign, GitHub Release `v<version>`, job summary with the PR links
-wrangler.jsonc       Worker `shelf`: serves _site/ at shelf.niduslabs.dev (custom domain; Wrangler made the DNS record)
-.github/workflows/   ci.yml (typecheck, lint, format, test), pr-check.yml (listing and release PRs), auto-merge.yml (merges eligible releases; off by default), publish.yml (on main: store releases, build, deploy with Wrangler)
+cloudflare.config.ts  Worker `shelf`: serves _site/ at shelf.niduslabs.dev (custom domain; cf made the DNS record)
+.github/workflows/   ci.yml (typecheck, lint, format, test), pr-check.yml (listing and release PRs), auto-merge.yml (merges eligible releases; off by default), publish.yml (on main: store releases, build, deploy with cf)
 blocklist.json       blocked extension IDs (update file answers "no update")
 delisted.json        IDs no longer listed: `removed` ("no update") or `left` (its final release stays served)
 extensions/<id>/     listing.json and release.json per extension (none yet)
@@ -65,7 +65,7 @@ pnpm build:local    # builds _site/ from crafted entries (see "Check it locally"
 - **Reach:** 4 for any browser permission (tabs, history, cookies, webRequest and the rest in reach.ts), 3 for a host or content-script match covering every site, 2 for any other, 1 otherwise. Optional permissions don't raise it; they're listed as "Can ask for: …".
 - **Review trail:** every stored Release `<id>-<version>`, newest first, dated by its `published_at`. The first says "Listed"; the rest diff each manifest with the one before (older `.crx` files are downloaded once, then read from the trail cache). The review link is the PR behind the commit that first set that version in release.json (`/commits?path=`, then `/commits/{sha}/pulls`). Anything publish can't gather becomes a warning in the log, never a stopped deploy.
 - **Fonts:** Manrope from Google Fonts, as in the prototype.
-- **Check it locally:** `pnpm build:local` (scripts/build-local.ts) builds `_site/` from crafted entries (one long name, one hostile name); `pnpm build:local empty` builds it with none. Then `pnpm exec wrangler dev --port <free port> --compatibility-date <one the local workerd supports>` serves it with the real `_headers`.
+- **Check it locally:** `pnpm build:local` (scripts/build-local.ts) builds `_site/` from crafted entries (one long name, one hostile name); `pnpm build:local empty` builds it with none. Then `pnpm exec cf dev (port and compatibility date options: unchecked)` serves it with the real `_headers`.
 
 ## Auto-merge (off by default)
 
@@ -92,5 +92,5 @@ Auto-merge is **on** (`SHELF_AUTO_MERGE=true` since 2026-11-16). Every PR it doe
 - **The Cloudflare token lives only in the `production` environment,** which only `main` can deploy to. Never make it a repo secret or pass it to a job that a pull request can trigger.
 - **No challenges on this hostname.** Update checkers can't solve Cloudflare challenges, so Bot Fight Mode is off for the zone and a Configuration Rule turns Browser Integrity Check off here (see the workspace guide). publish.yml's live check prints Cloudflare's headers if a challenge (`cf-mitigated`) ever comes back.
 - **Pages make no third-party requests.** Manrope is self-hosted in `site/fonts/` (SIL OFL, licence alongside) and the CSP allows only `'self'`. Never add a CDN, analytics or remote font; it would break "Shelf keeps no record". After a deploy, Cloudflare's edge may serve the old HTML for up to 5 minutes.
-- **Worker logs stay off** (`observability` in wrangler.jsonc): Shelf keeps no record of who checks for updates.
+- **Worker logs stay off** (`observability` in cloudflare.config.ts): Shelf keeps no record of who checks for updates.
 - **CI runs on GitHub's free runners** (public repo). Don't set `LINUX_RUNNER` to Blacksmith here; that would spend the shared Blacksmith minutes for nothing.

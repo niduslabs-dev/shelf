@@ -105,7 +105,7 @@ jobs:
             echo "::error::The production environment has no CLOUDFLARE_API_TOKEN secret."
             exit 1
           fi
-          pnpm exec wrangler deploy --tag "${SHA:0:12}"
+          pnpm exec cf deploy --tag "${SHA:0:12}"
       # The new index.json must be the one answering. DNS over HTTPS through
       # Cloudflare: a runner's resolver may cache "no such domain" from before
       # the custom domain existed. The query string skips any cached copy.

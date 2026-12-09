@@ -15,11 +15,12 @@
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "cf": "1.0.0",
     "oxfmt": "0.78.0",
     "oxlint": "1.93.0",
     "oxlint-tsgolint": "7.0.2007",
     "typescript": "7.0.2",
-    "wrangler": "4.149.0"
+    "wrangler": "4.171.0"
   },
   "packageManager": "pnpm@11.22.0"
 }
