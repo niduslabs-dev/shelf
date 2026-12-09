@@ -4,6 +4,8 @@
 
 A public registry of Chromium extensions for Helium and ungoogled-chromium users, at `shelf.niduslabs.dev` (a static-assets Worker on Cloudflare). Authors sign their own `.crx` files; the registry verifies them in CI, stores approved files on this repo's GitHub Releases and serves each extension's `updates.xml`. No servers.
 
+**Link card:** every page's head carries `og:image` (`/og.png`, 1200 x 630) and `twitter:card`. The image is built by the assets repo (`appCard` in `assets/scripts/build.mjs`) and copied to `site/og.png` by `npm run icons:sync`; don't edit it here.
+
 ## Layout
 
 ```

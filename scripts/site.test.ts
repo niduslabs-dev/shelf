@@ -193,6 +193,8 @@ describe('buildSite', () => {
   it('writes an extension page with an Install link to the stored copy', () => {
     const page = text(files, `e/${ID}/index.html`);
     assert.match(page, /<title>Example on Shelf<\/title>/);
+    assert.match(page, /<meta property="og:image" content="https:\/\/shelf\.niduslabs\.dev\/og\.png">/);
+    assert.match(page, /<meta name="twitter:card" content="summary_large_image">/);
     assert.match(
       page,
       new RegExp(`<a class="install big" href="${approvedCrxUrl(ID, '1.2')}" data-install`),

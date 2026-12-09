@@ -70,6 +70,8 @@ export function initial(name: string): string {
 const TEMPLATE_REPO = 'https://github.com/niduslabs-dev/shelf-extension-template';
 const SOURCE_REPO = `https://github.com/${REGISTRY_REPO}`;
 
+const CARD_URL = 'https://shelf.niduslabs.dev/og.png';
+
 function head(title: string): string {
   return `<!doctype html>
 <html lang="en">
@@ -78,6 +80,12 @@ function head(title: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>${title}</title>
+<meta property="og:title" content="${title}">
+<meta property="og:site_name" content="Shelf">
+<meta property="og:image" content="${CARD_URL}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
