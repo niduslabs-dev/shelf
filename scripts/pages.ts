@@ -72,6 +72,8 @@ const SOURCE_REPO = `https://github.com/${REGISTRY_REPO}`;
 
 const CARD_URL = 'https://shelf.niduslabs.dev/og.png';
 
+const ANALYTICS_BEACON = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6b728c8e3b64470d805108066d6afaec"}'></script>`;
+
 function head(title: string): string {
   return `<!doctype html>
 <html lang="en">
@@ -91,6 +93,7 @@ function head(title: string): string {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/shelf.css">
+${ANALYTICS_BEACON}
 </head>
 <body>`;
 }
