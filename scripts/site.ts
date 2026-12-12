@@ -95,13 +95,13 @@ export function updateXml(
  * for five minutes at most, so a block or a new release reaches browsers
  * quickly. `Cache-Control` is set once, under `/*`, because Cloudflare joins
  * the values of a header that two matching rules set. The CSP allows only
- * this site's own script, styles and fonts, plus Cloudflare Web Analytics'
- * beacon script and its reporting endpoint. Manrope is self-hosted.
+ * this site's own script, styles and fonts. Manrope is self-hosted so no
+ * visit reaches a third party.
  */
 const HEADERS = `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300
 
 /updates/*

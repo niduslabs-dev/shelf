@@ -138,16 +138,8 @@ describe('buildSite', () => {
   it('locks the pages down to their own script, styles and fonts', () => {
     assert.match(
       text(files, '_headers'),
-      / {2}Content-Security-Policy: default-src 'none'; script-src 'self' https:\/\/static\.cloudflareinsights\.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https:\/\/cloudflareinsights\.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n/,
+      / {2}Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'\n/,
     );
-  });
-
-  it('puts the analytics beacon in every page', () => {
-    for (const [path, bytes] of files) {
-      if (!path.endsWith('.html')) continue;
-      const html = Buffer.from(bytes).toString('utf8');
-      assert.equal(html.split('static.cloudflareinsights.com/beacon.min.js').length - 1, 1, path);
-    }
   });
 
   it('self-hosts Manrope, so no page view reaches a third party', () => {
