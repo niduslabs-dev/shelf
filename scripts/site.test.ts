@@ -142,6 +142,15 @@ describe('buildSite', () => {
     );
   });
 
+  it('has no analytics beacon or third-party script in any built page', () => {
+    const pages = [...files].filter(([path]) => path.endsWith('.html'));
+    assert.ok(pages.length > 0);
+    for (const [path, html] of pages) {
+      assert.doesNotMatch(String(html), /cloudflareinsights|beacon\.min\.js/i, path);
+      assert.doesNotMatch(String(html), /<script[^>]+src="(?:https?:)?\/\//i, path);
+    }
+  });
+
   it('self-hosts Manrope, so no page view reaches a third party', () => {
     for (const font of ['fonts/manrope-latin.woff2', 'fonts/manrope-latin-ext.woff2']) {
       const bytes = files.get(font);
