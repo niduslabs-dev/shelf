@@ -17,7 +17,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       id: node
       with:
         node-version: ${{ inputs.node-version }}
@@ -39,7 +39,7 @@ runs:
         echo "modules=node-modules-v2-$RUNNER_OS-$RUNNER_ARCH-node$NODE_VERSION-pnpm$pnpm_version-$LOCKFILE_HASH" >> "$GITHUB_OUTPUT"
     - name: Restore the installed dependencies
       id: modules
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           node_modules
@@ -63,7 +63,7 @@ runs:
     - name: Restore pnpm's store
       if: ${{ steps.modules.outputs.cache-hit != 'true' }}
       id: store
-      uses: actions/cache/restore@v6
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           ${{ steps.pnpm.outputs.store }}
@@ -82,7 +82,7 @@ runs:
     - name: Save the installed dependencies
       if: ${{ steps.modules.outputs.cache-hit != 'true' }}
       continue-on-error: true
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           node_modules
@@ -91,7 +91,7 @@ runs:
     - name: Save pnpm's store
       if: ${{ steps.modules.outputs.cache-hit != 'true' && steps.store.outputs.cache-hit != 'true' }}
       continue-on-error: true
-      uses: actions/cache/save@v6
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           ${{ steps.pnpm.outputs.store }}
