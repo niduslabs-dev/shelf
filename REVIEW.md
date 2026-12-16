@@ -24,7 +24,7 @@ A reviewer can ask questions on the pull request. Answer there; a release can be
 ## How reviews work
 
 - **New listings** are always reviewed by a person.
-- **Releases that add no permissions** and change nothing else in the manifest are merged automatically once every check passes. The checks still verify the signature, the ID, the manifest and the exact file. The pull request comment says when this applies.
+- **Every release is merged by a person,** including ones that add no permissions. The checks verify the signature, the ID, the manifest and the exact file first.
 - **Every other release** is reviewed by a person: one that adds permissions, changes other manifest keys, or moves the extension off Shelf.
 - **New permissions** get a closer look. Say in the pull request why the release needs them.
 - **Decisions** are explained on the pull request. If a listing is refused, the comment says why and what would change the answer.
