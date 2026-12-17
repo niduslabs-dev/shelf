@@ -93,8 +93,9 @@ export function updateXml(
 /**
  * Cloudflare's `_headers`. Update files, the index and the pages are cached
  * for five minutes at most, so a block or a new release reaches browsers
- * quickly. `Cache-Control` is set once, under `/*`, because Cloudflare joins
- * the values of a header that two matching rules set. The CSP allows only
+ * quickly. Only the fonts stay for a month. Cloudflare joins the values of a
+ * header that two matching rules set, so each font's rule drops the first one. The
+ * fonts are named one by one because a 404 gets its rule's headers too. The CSP allows only
  * this site's own script, styles and fonts. Manrope is self-hosted so no
  * visit reaches a third party.
  */
@@ -103,6 +104,14 @@ const HEADERS = `/*
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   Cache-Control: public, max-age=300
+
+/fonts/manrope-latin.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/fonts/manrope-latin-ext.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
 
 /updates/*
   Content-Type: application/xml; charset=utf-8

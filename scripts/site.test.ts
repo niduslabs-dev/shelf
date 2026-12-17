@@ -128,11 +128,15 @@ describe('buildSite', () => {
     assert.equal(files.has(`e/${BLOCKED}/index.html`), false);
   });
 
-  it('caches everything for five minutes at most, and serves update files as XML', () => {
+  it('caches everything but the fonts for five minutes at most, and serves update files as XML', () => {
     const headers = text(files, '_headers');
     assert.match(headers, /^\/\*\n(?: {2}.+\n)* {2}Cache-Control: public, max-age=300\n/);
     assert.match(headers, /\/updates\/\*\n {2}Content-Type: application\/xml; charset=utf-8\n/);
-    assert.equal(headers.match(/Cache-Control/g)?.length, 1);
+    for (const font of ['manrope-latin', 'manrope-latin-ext']) {
+      const rule = `/fonts/${font}.woff2\n  ! Cache-Control\n  Cache-Control: public, max-age=2592000\n`;
+      assert.ok(headers.includes(rule), font);
+    }
+    assert.equal(headers.match(/Cache-Control: /g)?.length, 3);
   });
 
   it('locks the pages down to their own script, styles and fonts', () => {
